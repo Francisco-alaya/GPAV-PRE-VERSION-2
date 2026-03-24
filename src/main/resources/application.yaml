@@ -1,0 +1,97 @@
+######
+# Configuracion Base de Spring
+######
+
+spring:
+  application:
+    name: @project.artifactId@
+  threads:
+    virtual:
+      enabled: true
+  cloud:
+    openfeign:
+      micrometer:
+        enabled: true
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+
+startup:
+  beans:
+    inspect: true
+
+######
+# Configuracion documentacion Swagger
+######
+swagger:
+  info:
+    name: @project.artifactId@
+    description: @project.description@
+    version: @project.version@
+    contact:
+      name: Lider Técnico
+      mail: lidertecnico@bancochile.cl
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    try-it-out-enabled: false
+
+######
+# Configuracion endpoints Actuator
+######
+management:
+  health:
+    kubernetes:
+      enabled: true
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoint:
+    health:
+      enabled: true
+      show-details: NEVER # Para debugging o local puede usarse ALWAYS
+    prometheus:
+      enabled: true
+    metrics:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    web:
+      base-path: /
+      exposure:
+        include:
+          - health
+          - prometheus
+
+######
+# Configuracion Logging
+######
+logging:
+  pattern:
+    level: '%5p [${spring.application.name:}]'
+  level:
+    root: DEBUG
+    io:
+      micrometer:
+        dynatrace: OFF
+        registry:
+          otlp: OFF
+    ohttp3:
+      internal:
+        concurrent: OFF
+
+######
+# Configuracion Nivel de log dinamico por launchdarkly
+######
+bch:
+  logging:
+    launchdarkly:
+      sdk-key: "${LD_SDK_LOGS:-}" # Colocar environment key para logs de LD
+    log-groups:
+    #- name: "ROOT" # Grupo de logs base
+    #  flag: "configuracion-loglevel-root-{namespace}" # Nombre del flag para gestionar nivel de log en el namespace {namespace}
