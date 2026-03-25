@@ -2,8 +2,6 @@ package cl.bch.cloud.bff.gpav.srv.pgos.controllers;
 
 import cl.bch.cloud.bff.gpav.srv.pgos.dtos.MessageDTO;
 import cl.bch.cloud.bff.gpav.srv.pgos.services.RandomService;
-import cl.bch.cloud.bff.gpav.srv.pgos.logestandar.RandomDataLog;
-import cl.bch.cloud.logging.annotation.LogEstandar;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -69,9 +67,6 @@ public class RandomController {
                     @ApiResponse(responseCode = "200", description = "random number"),
             })
     @GetMapping(path = { "/random/{max}" })
-    @LogEstandar(canal = "POC_ARQ",
-            opcion = "RandomArq", subOpcion = "Random",
-            dataLogTransaccional = RandomDataLog.class)
     public MessageDTO random(@PathVariable int max) {
         logger.info("random - init");
         MessageDTO controllerResponse = randomService.random(max);

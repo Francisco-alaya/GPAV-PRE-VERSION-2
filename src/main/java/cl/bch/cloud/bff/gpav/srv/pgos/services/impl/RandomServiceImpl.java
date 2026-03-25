@@ -2,7 +2,6 @@ package cl.bch.cloud.bff.gpav.srv.pgos.services.impl;
 
 import cl.bch.cloud.bff.gpav.srv.pgos.repositories.RandomGeneratedRepository;
 import cl.bch.cloud.bff.gpav.srv.pgos.dtos.MessageDTO;
-import cl.bch.cloud.bff.gpav.srv.pgos.dtos.MessageDTOBuilder;
 import cl.bch.cloud.bff.gpav.srv.pgos.entities.RandomGenerated;
 import cl.bch.cloud.bff.gpav.srv.pgos.services.RandomService;
 
@@ -18,7 +17,7 @@ import org.springframework.stereotype.Service;
 import java.security.SecureRandom;
 
 @Observed
-@Service("RandomService")
+@Service
 public class RandomServiceImpl implements RandomService {
 
     private static final Logger logger = LoggerFactory.getLogger(RandomServiceImpl.class);
@@ -59,7 +58,7 @@ public class RandomServiceImpl implements RandomService {
             RandomGenerated randomGenerated = new RandomGenerated(min, max, -1, message, statusMessageNok);
             this.saveRandomGenerated(randomGenerated);
 
-            return MessageDTOBuilder.builder()
+            return MessageDTO.MessageDTOBuilder.builder()
                     .status(statusMessageNok)
                     .message(message)
                     .build();
@@ -71,7 +70,10 @@ public class RandomServiceImpl implements RandomService {
             RandomGenerated randomGenerated = new RandomGenerated(min, max, random, message, statusMessageOk);
             this.saveRandomGenerated(randomGenerated);
 
-            return new MessageDTO(statusMessageOk, message);
+            return MessageDTO.MessageDTOBuilder.builder()
+                    .status(statusMessageNok)
+                    .message(message)
+                    .build();
         }
     }
 

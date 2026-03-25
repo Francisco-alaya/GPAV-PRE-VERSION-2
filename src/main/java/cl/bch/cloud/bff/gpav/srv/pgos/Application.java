@@ -1,6 +1,5 @@
 package cl.bch.cloud.bff.gpav.srv.pgos;
 
-import cl.bch.cloud.spring.properties.YamlPropertySourceFactory;
 import jakarta.annotation.PostConstruct;
 
 import java.text.SimpleDateFormat;
@@ -31,7 +30,6 @@ import org.springframework.context.annotation.PropertySources;
         @PropertySource("classpath:osb.properties"),
         @PropertySource("classpath:rest.properties"),
         @PropertySource("classpath:bbdd.properties"),
-        @PropertySource(value = "classpath:bff-gpav-srv-pgos.yaml", factory = YamlPropertySourceFactory.class)
 })
 public class Application {
 

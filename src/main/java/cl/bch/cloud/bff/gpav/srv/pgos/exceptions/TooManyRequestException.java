@@ -1,18 +1,16 @@
 package cl.bch.cloud.bff.gpav.srv.pgos.exceptions;
 
-import cl.bch.cloud.resterror.annotation.BchResponseStatus;
-import cl.bch.cloud.resterror.exception.BchSystemException;
 import org.springframework.http.HttpStatus;
 
 /**
  * Exceptions control class
  */
-@BchResponseStatus(
+/*@BchResponseStatus(
         title = "Too many request",
         value = HttpStatus.TOO_MANY_REQUESTS,
         code = 3003
-)
-public class TooManyRequestException extends BchSystemException {
+)*/
+public class TooManyRequestException /*extends BchSystemException */{
 
 
     public TooManyRequestException(Throwable t) {
@@ -20,7 +18,7 @@ public class TooManyRequestException extends BchSystemException {
     }
 
     public TooManyRequestException(String message, Throwable t) {
-        super(message, t);
+        //super(message, t);
     }
 
 }
